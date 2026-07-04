@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="estilo.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <title>LinkTree</title>
+</head>
+<body>
+    <div class="page">
+
+    <!-- ============================================================
+         CABEÇALHO
+         ============================================================ -->
+    <header class="header">
+      <div class="avatar" aria-hidden="true"><img src="img/wmremove-transformed (2).jpeg" alt="Foto de perfil"></div>
+      <!-- EDITAR AQUI: troca "C" pela inicial certa, ou substitui o div .avatar por uma <img> -->
+
+      <div class="header-text">
+        <h1 class="header-name">Arnaldo Zumba</h1>
+        <!-- EDITAR AQUI: nome completo -->
+        <p class="header-role">desenvolvedor full-stack · Luanda, AO</p>
+
+        <button class="btn-about" id="btnAbout" aria-haspopup="dialog" aria-controls="drawerAbout">
+          quem sou eu
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14M13 6l6 6-6 6"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ============================================================
+         SECÇÃO: PROJETOS EM DESTAQUE
+         ============================================================ -->
+    <section class="section">
+      <p class="section-label">./projetos</p>
+
+      <div class="project-list">
+
+        <!-- Projeto 01 — RushGo -->
+        <a href="#" class="project-card" target="_blank" rel="noopener">
+          <!-- EDITAR AQUI: troca href="#" pelo link real (GitHub ou demo) -->
+          <div class="project-top">
+            <div class="project-name-row">
+              <span class="project-index">01</span>
+              <span class="project-name">RushGo</span>
+            </div>
+            <span class="project-arrow">→</span>
+          </div>
+          <p class="project-desc">App de mobilidade estilo Uber, feito para Luanda — com mapa, simulação de corrida e preços em Kwanza.</p>
+          <div class="project-tags">
+            <span class="tag">html/css/js</span>
+            <span class="tag">leaflet.js</span>
+          </div>
+        </a>
+
+        <!-- Projeto 02 — FormsKit -->
+        <a href="#" class="project-card" target="_blank" rel="noopener">
+          <!-- EDITAR AQUI: troca href="#" pelo link real (GitHub ou demo) -->
+          <div class="project-top">
+            <div class="project-name-row">
+              <span class="project-index">02</span>
+              <span class="project-name">FormsKit</span>
+            </div>
+            <span class="project-arrow">→</span>
+          </div>
+          <p class="project-desc">Mini-framework para Windows Forms em C# — valida, navega e estiliza formulários com menos código repetido.</p>
+          <div class="project-tags">
+            <span class="tag">c#</span>
+            <span class="tag">.net framework</span>
+          </div>
+        </a>
+
+        <!-- Projeto 03 — Marketing Kit MotoRush -->
+        <a href="#" class="project-card" target="_blank" rel="noopener">
+          <!-- EDITAR AQUI: troca href="#" pelo link real (GitHub ou demo) -->
+          <div class="project-top">
+            <div class="project-name-row">
+              <span class="project-index">03</span>
+              <span class="project-name">MotoRush Kit</span>
+            </div>
+            <span class="project-arrow">→</span>
+          </div>
+          <p class="project-desc">Ferramenta com IA para gerar legendas e calendário de conteúdo para uma marca real de logística em Luanda.</p>
+          <div class="project-tags">
+            <span class="tag">javascript</span>
+            <span class="tag">gemini api</span>
+          </div>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECÇÃO: CONTACTO
+         ============================================================ -->
+    <section class="section">
+      <p class="section-label">./contacto</p>
+
+      <div class="contact-grid">
+
+        <a href="https://github.com/ClairZumba19" class="contact-card" target="_blank" rel="noopener">
+          <!-- EDITAR AQUI: link do GitHub -->
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.5 0 12.3c0 5.43 3.44 10.03 8.21 11.66.6.12.82-.27.82-.6 0-.3-.01-1.08-.02-2.12-3.34.75-4.04-1.66-4.04-1.66-.55-1.43-1.34-1.82-1.34-1.82-1.09-.77.08-.75.08-.75 1.2.09 1.84 1.27 1.84 1.27 1.07 1.88 2.81 1.34 3.5 1.02.1-.79.41-1.34.74-1.65-2.67-.31-5.47-1.38-5.47-6.13 0-1.35.46-2.46 1.22-3.33-.12-.31-.53-1.56.12-3.24 0 0 1-.33 3.3 1.26.96-.27 1.98-.41 3-.41s2.04.14 3 .41c2.3-1.6 3.3-1.26 3.3-1.26.65 1.68.24 2.93.12 3.24.76.87 1.22 1.98 1.22 3.33 0 4.76-2.81 5.82-5.49 6.13.43.38.81 1.13.81 2.28 0 1.65-.02 2.98-.02 3.38 0 .33.21.72.82.6C20.56 22.32 24 17.72 24 12.3 24 5.5 18.63 0 12 0z"/></svg>
+          </div>
+          <div>
+            <div class="contact-label">GitHub</div>
+            <div class="contact-sub">@clair</div>
+            <!-- EDITAR AQUI: teu utilizador -->
+          </div>
+        </a>
+
+        <a href="https://ao.linkedin.com/in/arnaldo-zumba-086a6b341" class="contact-card" target="_blank" rel="noopener">
+          <!-- EDITAR AQUI: link do LinkedIn -->
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.03-1.85-3.03-1.85 0-2.14 1.45-2.14 2.94v5.66H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.8 0 0 .78 0 1.75v20.5C0 23.22.8 24 1.77 24h20.45c.98 0 1.78-.78 1.78-1.75V1.75C24 .78 23.2 0 22.22 0z"/></svg>
+          </div>
+          <div>
+            <div class="contact-label">LinkedIn</div>
+            <div class="contact-sub">/in/clair</div>
+            <!-- EDITAR AQUI -->
+          </div>
+        </a>
+
+        <a href="https://arnaldoteste.netlify.app/" class="contact-card full-width" target="_blank" rel="noopener">
+          <!-- EDITAR AQUI: link do portfólio -->
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+          </div>
+          <div>
+            <div class="contact-label">Portfólio completo</div>
+            <div class="contact-sub">ver todos os projetos →</div>
+          </div>
+        </a>
+
+      </div>
+    </section>
+
+    <footer class="footer">
+      &copy; Arnaldo Zumba Todos os direitos reservado 2026.
+    </footer>
+
+  </div>
+
+  <!-- ============================================================
+       MODAL "QUEM SOU EU" — gaveta lateral
+       ============================================================ -->
+  <div class="overlay" id="overlay">
+    <div class="drawer" id="drawerAbout" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <div class="drawer-inner">
+
+        <button class="drawer-close" id="btnClose" aria-label="Fechar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+
+        <p class="drawer-eyebrow">./quem-sou-eu</p>
+        <h2 class="drawer-title" id="drawerTitle">Olá, sou <em>Clair</em>.</h2>
+        <!-- EDITAR AQUI: nome completo -->
+
+        <p class="drawer-bio">
+          Estudante e desenvolvedor full-stack em Luanda, a construir o caminho do zero — de formulários em C# a apps web completas. Gosto de projetos com identidade própria, não de seguir templates.
+        </p>
+        <p class="drawer-bio">
+          Atualmente focado em desenvolvimento web, arquitetura de software e nas primeiras explorações em IA aplicada a produtos reais — como esta própria página.
+        </p>
+        <!-- EDITAR AQUI: ajusta a bio ao teu gosto, mantém 2-3 frases curtas -->
+
+        <div class="drawer-divider"></div>
+
+        <p class="drawer-block-label">stack principal</p>
+        <div class="skill-list">
+          <span class="skill-pill">HTML</span>
+          <span class="skill-pill">CSS</span>
+          <span class="skill-pill">JavaScript</span>
+          <span class="skill-pill">PHP</span>
+          <span class="skill-pill">C#</span>
+          <span class="skill-pill">Algoritmos</span>
+        </div>
+        <!-- EDITAR AQUI: adiciona/remove <span class="skill-pill"> conforme a tua stack -->
+
+        <div class="drawer-divider"></div>
+
+        <p class="drawer-block-label">à procura de</p>
+        <div class="drawer-meta-row">
+          <span class="drawer-meta-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9 9 4.03 9 9z"/></svg>
+          </span>
+          <span>Primeiras oportunidades em desenvolvimento web ou mobile, remotas ou em Angola.</span>
+        </div>
+        <div class="drawer-meta-row">
+          <span class="drawer-meta-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.07-7-10.5A7 7 0 0 1 19 10.5C19 15.93 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.5"/></svg>
+          </span>
+          <span>Baseado em Malanje, Angola — aberto a trabalho remoto.</span>
+        </div>
+        <!-- EDITAR AQUI: muda estas duas frases conforme o que procuras de verdade -->
+
+      </div>
+    </div>
+  </div>
+  <script src="main.js"></script>
+</body>
+</html>

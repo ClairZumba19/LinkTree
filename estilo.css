@@ -1,0 +1,574 @@
+  :root {
+    --bg: #F5F3EC;            /* fundo da página */
+    --surface: #FAFAF7;       /* cartões e superfícies elevadas */
+    --surface-alt: #EFECE2;   /* superfície secundária (hover, tags) */
+    --ink: #1F1B16;           /* texto principal */
+    --ink-soft: #6B6358;      /* texto secundário / metadados */
+    --accent: #CC785C;        /* terracota — cor de destaque */
+    --accent-dark: #B35D42;   /* terracota escuro — hover/active */
+    --accent-soft: #F0DDD3;   /* terracota muito clara — fundos suaves */
+    --line: #E3DECF;          /* bordas e divisores */
+
+    
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-body: 'Inter', -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+
+    /* Espaçamento — escala consistente em rem */
+    --space-1: 0.5rem;
+    --space-2: 0.75rem;
+    --space-3: 1rem;
+    --space-4: 1.5rem;
+    --space-5: 2rem;
+    --space-6: 3rem;
+
+    /* Raio de borda — quadrado-suave, não "pill" genérico */
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+
+    /* Duração de animação */
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --duration: 0.45s;
+  }
+
+  /* ============================================================
+     2. RESET BÁSICO
+     ============================================================ */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.5;
+    min-height: 100vh;
+    /* textura sutil de "papel" para não ficar um creme chapado */
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(31,27,22,0.035) 1px, transparent 0);
+    background-size: 22px 22px;
+  }
+
+  img {
+    max-width: 100%;
+    display: block;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    background: none;
+  }
+
+  /* Acessibilidade: foco visível sempre, nunca remover outline sem substituir */
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: var(--radius-sm);
+  }
+
+  /* Respeita preferência do utilizador por menos movimento */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  /* ============================================================
+     3. LAYOUT GERAL
+     ============================================================ */
+  .page {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: var(--space-5) var(--space-4) var(--space-6);
+    min-height: 100vh;
+  }
+
+  /* ============================================================
+     4. CABEÇALHO — foto, nome, e botão "Quem sou eu"
+     ============================================================ */
+  .header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-5);
+  }
+
+  .avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: var(--radius-md);
+    background: var(--accent);
+    background-image: linear-gradient(155deg, var(--accent) 0%, var(--accent-dark) 100%);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--surface);
+    /* EDITAR AQUI: troca este bloco por <img src="a-tua-foto.jpg" alt="Foto de Clair"> se preferires foto real */
+  }
+
+  .header-text {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .header-name {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: 2px;
+  }
+
+  .header-role {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+    letter-spacing: 0.01em;
+  }
+
+  /* Botão "Quem sou eu" — discreto mas presente, junto ao nome */
+  .btn-about {
+    margin-top: var(--space-2);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--accent-dark);
+    background: var(--accent-soft);
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    transition: background var(--duration) var(--ease), transform 0.2s var(--ease);
+  }
+
+  .btn-about:hover {
+    background: var(--accent);
+    color: var(--surface);
+  }
+
+  .btn-about:active {
+    transform: scale(0.97);
+  }
+
+  .btn-about svg {
+    width: 13px;
+    height: 13px;
+    transition: transform 0.3s var(--ease);
+  }
+
+  .btn-about:hover svg {
+    transform: translateX(2px);
+  }
+
+  /* ============================================================
+     5. SECÇÕES — "./projetos" e "./contacto"
+     A nomenclatura de caminho de ficheiro é o conceito central
+     do layout: a página inteira é um "índice de ficheiros" do
+     trabalho do developer.
+     ============================================================ */
+  .section {
+    margin-bottom: var(--space-5);
+  }
+
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+    margin-bottom: var(--space-2);
+    padding-left: 2px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-label::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 2px;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  /* ============================================================
+     6. CARTÕES DE PROJETO
+     ============================================================ */
+  .project-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .project-card {
+    display: block;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: var(--space-3) var(--space-3);
+    transition: border-color var(--duration) var(--ease),
+                transform 0.25s var(--ease),
+                box-shadow var(--duration) var(--ease);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .project-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    left: 0;
+    width: 3px;
+    background: var(--accent);
+    transform: scaleY(0);
+    transition: transform 0.3s var(--ease);
+    transform-origin: top;
+  }
+
+  .project-card:hover {
+    border-color: var(--accent);
+    transform: translateX(2px);
+    box-shadow: 0 4px 14px rgba(31, 27, 22, 0.06);
+  }
+
+  .project-card:hover::before {
+    transform: scaleY(1);
+  }
+
+  .project-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-2);
+    margin-bottom: 6px;
+  }
+
+  .project-name-row {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .project-index {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--ink-soft);
+    flex-shrink: 0;
+  }
+
+  .project-name {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .project-arrow {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--accent);
+    flex-shrink: 0;
+    transition: transform 0.25s var(--ease);
+  }
+
+  .project-card:hover .project-arrow {
+    transform: translateX(3px);
+  }
+
+  .project-desc {
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+    line-height: 1.45;
+    margin-bottom: var(--space-2);
+  }
+
+  .project-tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .tag {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--ink-soft);
+    background: var(--surface-alt);
+    padding: 3px 8px;
+    border-radius: 4px;
+  }
+
+  /* ============================================================
+     7. SECÇÃO DE CONTACTO
+     ============================================================ */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-2);
+  }
+
+  .contact-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: var(--space-3);
+    transition: border-color var(--duration) var(--ease), transform 0.25s var(--ease);
+  }
+
+  .contact-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  .contact-card.full-width {
+    grid-column: 1 / -1;
+  }
+
+  .contact-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-alt);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .contact-icon svg {
+    width: 16px;
+    height: 16px;
+    color: var(--ink);
+  }
+
+  .contact-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .contact-sub {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--ink-soft);
+  }
+
+  /* ============================================================
+     8. RODAPÉ
+     ============================================================ */
+  .footer {
+    margin-top: var(--space-6);
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--ink-soft);
+    opacity: 0.7;
+  }
+
+  /* ============================================================
+     9. MODAL "QUEM SOU EU" — gaveta lateral deslizante
+     Em vez de um popup central genérico, desliza da direita,
+     reforçando a metáfora de "gaveta de ficheiro" do layout.
+     ============================================================ */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(31, 27, 22, 0.45);
+    backdrop-filter: blur(2px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--duration) var(--ease), visibility var(--duration) var(--ease);
+    z-index: 100;
+  }
+
+  .overlay.is-open {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100%;
+    width: min(420px, 100%);
+    background: var(--surface);
+    z-index: 101;
+    transform: translateX(100%);
+    transition: transform var(--duration) var(--ease);
+    overflow-y: auto;
+    box-shadow: -8px 0 40px rgba(31, 27, 22, 0.15);
+  }
+
+  .overlay.is-open .drawer {
+    transform: translateX(0);
+  }
+
+  .drawer-inner {
+    padding: var(--space-4);
+  }
+
+  .drawer-close {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-alt);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: var(--space-4);
+    transition: background 0.2s var(--ease), transform 0.2s var(--ease);
+  }
+
+  .drawer-close:hover {
+    background: var(--accent);
+  }
+
+  .drawer-close:hover svg {
+    color: var(--surface);
+  }
+
+  .drawer-close:active {
+    transform: scale(0.92);
+  }
+
+  .drawer-close svg {
+    width: 16px;
+    height: 16px;
+    color: var(--ink);
+    transition: color 0.2s var(--ease);
+  }
+
+  .drawer-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--accent-dark);
+    margin-bottom: var(--space-2);
+  }
+
+  .drawer-title {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    font-weight: 600;
+    line-height: 1.15;
+    margin-bottom: var(--space-3);
+  }
+
+  .drawer-title em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .drawer-bio {
+    font-size: 0.95rem;
+    color: var(--ink);
+    line-height: 1.65;
+    margin-bottom: var(--space-4);
+  }
+
+  .drawer-bio + .drawer-bio {
+    margin-top: -var(--space-2);
+  }
+
+  .drawer-divider {
+    height: 1px;
+    background: var(--line);
+    margin: var(--space-4) 0;
+  }
+
+  .drawer-block-label {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: var(--space-2);
+  }
+
+  .skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: var(--space-4);
+  }
+
+  .skill-pill {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    background: var(--surface-alt);
+    border: 1px solid var(--line);
+    padding: 5px 10px;
+    border-radius: 5px;
+  }
+
+  .drawer-meta-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: var(--space-2);
+    font-size: 0.88rem;
+  }
+
+  .drawer-meta-icon {
+    width: 18px;
+    height: 18px;
+    color: var(--accent);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .drawer-meta-icon svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* ============================================================
+     10. RESPONSIVIDADE
+     A página já é mobile-first; isto ajusta para telas maiores
+     para que não fique um bloco estreito perdido no centro.
+     ============================================================ */
+  @media (min-width: 600px) {
+    .page {
+      max-width: 560px;
+      padding-top: var(--space-6);
+    }
+
+    .avatar {
+      width: 76px;
+      height: 76px;
+      font-size: 1.9rem;
+    }
+
+    .header-name {
+      font-size: 1.65rem;
+    }
+
+    .drawer-title {
+      font-size: 2.1rem;
+    }
+  }
